@@ -10,9 +10,9 @@ one procedure.
 
 ## The bounded loop
 
-A round reviews one committed diff with three independent reviewers. The ledger
-`scratch/review/ledger.md` records each finding, and `scratch/` is gitignored in
-every consumer.
+The main session is the agent that runs the panel. A round reviews one committed
+diff with three independent reviewers. The ledger `scratch/review/ledger.md`
+records each finding, and `scratch/` is gitignored in every consumer.
 
 - **REV-LOOP-1** — The main session must run `make check </dev/null` and must
   commit every change before a round. Before round one it must write
@@ -26,8 +26,8 @@ every consumer.
 - **REV-LOOP-4** — A blocker of one member must take the disposition `open`. The
   next round must confirm it or drop it. A second member makes it `accepted`.
 - **REV-LOOP-5** — Round one and round two must launch one `fixer` agent when
-  the round holds an accepted finding. The fixer must get the repository path,
-  the diff path, and the ledger path.
+  the round holds an accepted finding. The fixer must get the diff path and the
+  ledger path.
 - **REV-LOOP-6** — Round two and round three must review the fix diff of the
   last round, and each file that the fixer report cites. A reviewer must confirm
   every `fixed` entry, and must report a new defect inside that scope only.
@@ -36,7 +36,8 @@ every consumer.
   main session must write no fix diff. Round three must run no fixer.
 - **REV-LOOP-8** — The main session must dispatch. After the first launch of a
   round it must edit no repository file. A file under `scratch/` is scratch
-  space, and not a repository file.
+  space, and not a repository file. A fast-forward merge of a fixer commit is no
+  edit of the main session.
 - **REV-LOOP-9** — Each ledger line must hold the finding number, the round, and
   the file and the line. It must also hold the severity, each member that
   reported it, and the disposition. A severity is `blocker` or `minor`. A
@@ -51,6 +52,14 @@ every consumer.
 - **REV-LOOP-12** — After the fixer of round `<N>` commits, the main session
   must write `git diff <round commit>...HEAD` to `scratch/review/fix-<N>.diff`.
   Round `<N+1>` must read that file as its diff path.
+- **REV-LOOP-13** — The main session must launch each agent with
+  `aude send --profile <agent> --effort <level> <place>`. The level is `high`
+  for a reviewer, and `xhigh` for the fixer. Each path of a dispatch must be
+  absolute. The places must take the names `<branch>-rev-a`, `<branch>-rev-b`,
+  `<branch>-rev-c`, and `<branch>-fix`, with each `/` of the branch as `-`. Each
+  round must use the same places again. After the last round the main session
+  must run `aude remove` for the four places, without `-f`. The round table must
+  name each place that aude refuses.
 
 <a id="rev-agents"></a>
 
@@ -62,9 +71,7 @@ receives them, so no session writes its own wrapper.
 - **REV-AGENTS-1** — The pack must hold `reviewer.md`, `fixer.md`, and
   `implementer.md`. The marker of each file must come after its front matter,
   per [the marker](sync.md#sync-marker).
-- **REV-AGENTS-2** — `reviewer.md` must name `Edit`, `Write`, and `NotebookEdit`
-  in `disallowedTools`, and must set `effort` to `high`. Its prompt must forbid
-  a write.
+- **REV-AGENTS-2** — The prompt of `reviewer.md` must forbid a write.
 - **REV-AGENTS-3** — The reviewer must read the diff file, each file that the
   diff names, and the rule file of each changed directory. It must not derive
   the diff, and it must not run a gate.
@@ -72,11 +79,9 @@ receives them, so no session writes its own wrapper.
   "no findings". The line form is `FILE:LINE — DEFECT [blocker|minor]`. It must
   not report a defect that `make check` catches, and it must not report a style
   preference.
-- **REV-AGENTS-5** — `fixer.md` must take the full tool set, the `effort` value
-  `xhigh`, and the `permissionMode` value `acceptEdits`. It must make the
-  smallest change for each finding, name the directory in every command, and run
-  `make check </dev/null`. It must commit with the round number when it changes
-  a file. It must commit nothing when it changes no file.
+- **REV-AGENTS-5** — `fixer.md` must make the smallest change for each finding,
+  and must run `make check </dev/null`. It must commit with the round number
+  when it changes a file. It must commit nothing when it changes no file.
 - **REV-AGENTS-6** — The fixer must report one disposition for each finding, and
   each file that it touched. A fixer that changes no file must state that in its
   report.
@@ -85,7 +90,7 @@ receives them, so no session writes its own wrapper.
   report each file that it touched and the test result.
 - **REV-AGENTS-8** — The test `perl/t/agents.t` must hold each agent file to its
   front matter. The `name` value must equal the file stem, a `description` value
-  must exist, and the reviewer must deny the edit tools.
+  must exist, and the front matter must hold no other key.
 
 <a id="rev-merge"></a>
 
