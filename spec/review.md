@@ -113,3 +113,6 @@ project session needs the merge procedure.
 - **REV-MERGE-5** — `pull-it` must run the panel one time for each change set.
   It must push each fix commit of the panel, and must watch the checks once more
   before the merge.
+- **REV-MERGE-6** — A merge skill must not force a push, must not delete a
+  branch, and must not check out `main`. A fix commit of a `fixer` must arrive
+  by `git merge --ff-only`.
