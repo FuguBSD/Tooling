@@ -19,6 +19,7 @@ SCRATCHPAD*.md
 
 # Project clones and the learning library of the workspace checkout
 Projects/
+Wiki/
 Library/
 
 # Operating system
