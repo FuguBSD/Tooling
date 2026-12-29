@@ -92,6 +92,7 @@ The drift gate maps each document to the code that implements it.
 | ID               | Where the requirement lives now                                                                     |
 | ---------------- | --------------------------------------------------------------------------------------------------- |
 | MK-DEPS-5        | FuguBench DEPS-TIER-8. The signature check runs in-process, so a manifest needs no signify package. |
+| REV-MERGE-3      | aude-handover(7) holds the end of a context.                                                        |
 | SYNC-ALIAS       | FuguBench DEPS-ALIAS.                                                                               |
 | SYNC-BOOTSTRAP-2 | FuguBench ships one program, which needs no sibling script.                                         |
 | SYNC-DOWNLOAD    | FuguBench DEPS-TIER, FuguBench DEPS-INSTALL and FuguBench DEPS-FETCH.                               |

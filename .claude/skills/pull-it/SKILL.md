@@ -25,8 +25,10 @@ settle.
 1. Push the branch: `git push -u origin HEAD`. Open a pull request when none
    exists.
 2. Watch the checks: `gh pr checks --watch`. When a check fails, dispatch a
-   `fixer` agent with the failure log. Take its commit with
-   `git merge --ff-only <commit>`, push it, and watch the checks again.
+   `fixer` agent with the failure log:
+   `aude send --profile fixer --effort xhigh <place> < <prompt file>`. Take its
+   commit with `git merge --ff-only <commit>`, push it, and watch the checks
+   again.
 3. Run the [review panel](../review-panel/SKILL.md) one time. It runs at most
    three rounds.
 4. Push each fix commit of the panel. Watch the checks once more, and repair a

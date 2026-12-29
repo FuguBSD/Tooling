@@ -90,7 +90,13 @@ receives them, so no session writes its own wrapper.
   report each file that it touched and the test result.
 - **REV-AGENTS-8** — The test `perl/t/agents.t` must hold each agent file to its
   front matter. The `name` value must equal the file stem, a `description` value
-  must exist, and the front matter must hold no other key.
+  must exist, and the front matter must hold no other key. The test must also
+  hold the prompt of the reviewer to its prohibition of a write.
+- **REV-AGENTS-9** — Each dispatch of an agent of the pack must name `--profile`
+  and `--effort`. The level must be `high` for the reviewer, and `xhigh` for the
+  fixer and the implementer. Each skill and the root `CLAUDE.md` must state a
+  dispatch in that form, and `perl/t/agents.t` must hold each `aude send` of
+  them to its level.
 
 <a id="rev-merge"></a>
 
@@ -111,6 +117,6 @@ project session needs the merge procedure.
 - **REV-MERGE-5** — `pull-it` must run the panel one time for each change set.
   It must push each fix commit of the panel, and must watch the checks once more
   before the merge.
-- **REV-MERGE-6** — A merge skill must not force a push, must not delete a
-  branch, and must not check out `main`. A fix commit of a `fixer` must arrive
-  by `git merge --ff-only`.
+- **REV-MERGE-6** — `merge-it` and `pull-it` must not force a push, must not
+  delete a branch, and must not check out `main`. A fix commit of a `fixer` must
+  arrive by `git merge --ff-only`.

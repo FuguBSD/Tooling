@@ -71,7 +71,9 @@ holds the design, and the plan holds the steps.
 - Merge a minor-level or major-level change with
   [pull-it](.claude/skills/pull-it/SKILL.md). It runs the
   [review panel](.claude/skills/review-panel/SKILL.md).
-- Dispatch a named agent with `aude send --profile <name> <place>`. Give it
+- Dispatch a named agent with
+  `aude send --profile <name> --effort <level> <place>`. The level is `high` for
+  a `reviewer`, and `xhigh` for a `fixer` or an `implementer`. Give the agent
   absolute paths.
 
 ## Documentation
