@@ -29,10 +29,12 @@ rounds. You dispatch each agent, and a `fixer` agent makes every fix.
 Each agent works in a place of its own, with a name from the branch under
 review. Write each `/` of the branch as `-`:
 
-- `<branch>-rev-a`, `<branch>-rev-b`, and `<branch>-rev-c` for the reviewers.
-- `<branch>-fix` for the fixer.
+- `<branch>-rev-a-<N>`, `<branch>-rev-b-<N>`, and `<branch>-rev-c-<N>` for the
+  reviewers.
+- `<branch>-fix-<N>` for the fixer.
 
-Each round uses the same four places again. Launch a reviewer with
+`<N>` is the round number. So each round begins new agents, and each report
+comes back to you. Launch a reviewer with
 `aude send --profile reviewer --effort high <place> < <prompt file>`. Launch the
 fixer with `aude send --profile fixer --effort xhigh <place> < <prompt file>`.
 
@@ -73,8 +75,8 @@ in its own place.
    fixer commits nothing, write no file.
 8. Stop after a round with no quorum finding, after a round whose fixer commits
    nothing, or after round three. Round three runs no fixer.
-9. After the last round, run `aude remove <place>` for each of the four places,
-   without `-f`.
+9. After the last round, run `aude remove <place>` for each place that the panel
+   made, without `-f`.
 
 Round two and round three review the fix diff of the last round, and each file
 that the fixer report cites.

@@ -55,11 +55,12 @@ records each finding, and `scratch/` is gitignored in every consumer.
 - **REV-LOOP-13** — The main session must launch each agent with
   `aude send --profile <agent> --effort <level> <place>`. The level is `high`
   for a reviewer, and `xhigh` for the fixer. Each path of a dispatch must be
-  absolute. The places must take the names `<branch>-rev-a`, `<branch>-rev-b`,
-  `<branch>-rev-c`, and `<branch>-fix`, with each `/` of the branch as `-`. Each
-  round must use the same places again. After the last round the main session
-  must run `aude remove` for the four places, without `-f`. Below the round
-  table, the pull request body must name each place that aude refuses.
+  absolute. The places must take the names `<branch>-rev-a-<N>`,
+  `<branch>-rev-b-<N>`, `<branch>-rev-c-<N>`, and `<branch>-fix-<N>`, so that
+  each round begins new agents. `<N>` is the round number, and each `/` of the
+  branch is `-`. After the last round the main session must run `aude remove`
+  for each place that the panel made, without `-f`. Below the round table, the
+  pull request body must name each place that aude refuses.
 
 <a id="rev-agents"></a>
 

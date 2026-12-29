@@ -113,6 +113,17 @@ for my $path ( glob("$pack/.claude/skills/*/SKILL.md"), "$pack/CLAUDE.md" ) {
 	}
 }
 ok( $sent{$_}, "a skill dispatches the $_" ) for qw(reviewer fixer);
+
+# REV-LOOP-13: each round of the panel begins new agents, in places
+# that carry the round number.
+my $panel = _slurp("$pack/.claude/skills/review-panel/SKILL.md") // q{};
+like( $panel, qr/`<branch>-$_-<N>`/, "the panel names the place $_ of round N" )
+    for qw(rev-a rev-b rev-c fix);
+unlike(
+	$panel,
+	qr/`<branch>-(?:rev-[abc]|fix)`/,
+	q{the panel names no place without its round}
+);
 my $sheet = ( _slurp("$pack/CLAUDE.md") // q{} ) =~ s/\s+/ /gr;
 like(
 	$sheet,
