@@ -110,5 +110,5 @@ The pull request body holds the result of the panel:
 ```
 
 The residue is each quorum finding of round three, each `open` entry, and each
-quorum finding that no fixer fixed. The operator decides each one. The table
-also names each place that `aude remove` refused.
+quorum finding that no fixer fixed. The operator decides each one. Below the
+table, the pull request body names each place that `aude remove` refused.

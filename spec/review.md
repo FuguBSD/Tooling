@@ -58,8 +58,8 @@ records each finding, and `scratch/` is gitignored in every consumer.
   absolute. The places must take the names `<branch>-rev-a`, `<branch>-rev-b`,
   `<branch>-rev-c`, and `<branch>-fix`, with each `/` of the branch as `-`. Each
   round must use the same places again. After the last round the main session
-  must run `aude remove` for the four places, without `-f`. The round table must
-  name each place that aude refuses.
+  must run `aude remove` for the four places, without `-f`. Below the round
+  table, the pull request body must name each place that aude refuses.
 
 <a id="rev-agents"></a>
 
